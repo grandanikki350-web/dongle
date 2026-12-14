@@ -1,0 +1,39 @@
+=== FILE 1: .github/workflows/build.yml ===
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  build:
+    uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@v0.3
+
+=== FILE 2: config/west.yml ===
+manifest:
+  remotes:
+    - name: zmkfirmware
+      url-base: https://github.com
+  projects:
+    - name: zmk
+      remote: zmkfirmware
+      revision: main
+      import: app/west.yml
+  self:
+    path: config
+
+=== FILE 3: boards/shields/corne_dongle/corne_dongle.zmk.yml ===
+file_format: "1"
+id: corne_dongle
+name: Corne Dongle
+type: shield
+url: https://github.com
+requires: [pro_micro]
+features:
+  - keys
+
+=== FILE 4: boards/shields/corne_dongle/Kconfig.shield ===
+config SHIELD_CORNE_DONGLE
+    def_bool $(shields_list_contains,corne_dongle)
+
+=== FILE 5: config/corne.conf ===
+CONFIG_ZMK_KEYBOARD_NAME="Corne"
+CONFIG_ZMK_SLEEP=y
+CONFIG_ZMK_IDLE_SLEEP_TIMEOUT=900000
+CONFIG_BT_CTLR_TX_PWR_PLUS_8=y
